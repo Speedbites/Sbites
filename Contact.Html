@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Contact Us</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Side Menu -->
+  <div id="sideMenu" class="side-menu">
+    <a href="index.html">Home</a>
+    <a href="orders.html">Orders</a>
+    <a href="summary.html">Summary</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="admin.html">Admin</a>
+  </div>
+
+  <span class="menu-toggle" onclick="toggleMenu()">☰</span>
+
+  <h1>
+    <img src="logo.png" alt="Quick Basket Logo" style="width:150px; height:auto;">
+  </h1>
+
+  <h2>Contact Us</h2>
+  <p>WhatsApp: <a href="tel:0764529620">0764529620</a></p>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("sideMenu").classList.toggle("open");
+    }
+  </script>
+</body>
+</html>

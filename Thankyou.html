@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Thank You</title>
+  <link rel="stylesheet" href="style.css">
+  <meta http-equiv="refresh" content="3;url=summary.html">
+</head>
+<body>
+  <!-- Side Menu -->
+  <div id="sideMenu" class="side-menu">
+    <a href="index.html">Home</a>
+    <a href="orders.html">Orders</a>
+    <a href="summary.html">Summary</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="admin.html">Admin</a>
+  </div>
+
+  <span class="menu-toggle" onclick="toggleMenu()">☰</span>
+
+  <h1>
+    <img src="logo.png" alt="Quick Basket Logo" style="width:150px; height:auto;">
+  </h1>
+
+  <h2>Thank you for your order!</h2>
+  <p>You will be redirected shortly...</p>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("sideMenu").classList.toggle("open");
+    }
+  </script>
+</body>
+</html>

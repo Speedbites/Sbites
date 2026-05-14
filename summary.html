@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Order Summary</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Side Menu -->
+  <div id="sideMenu" class="side-menu">
+    <a href="index.html">Home</a>
+    <a href="orders.html">Orders</a>
+    <a href="summary.html">Summary</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="admin.html">Admin</a>
+  </div>
+
+  <span class="menu-toggle" onclick="toggleMenu()">☰</span>
+
+  <h1>
+    <img src="logo.png" alt="Quick Basket Logo" style="width:150px; height:auto;">
+  </h1>
+
+  <h2>Order Summary</h2>
+  <table>
+    <tr>
+      <th>Name</th>
+      <th>Order</th>
+      <th>Shop</th>
+    </tr>
+    <tr id="orderRow"></tr>
+  </table>
+
+  <!-- Finish Button -->
+  <button class="main-button" onclick="finishOrder()">Finish</button>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("sideMenu").classList.toggle("open");
+    }
+
+    const data = JSON.parse(localStorage.getItem('tempOrder'));
+    if (data) {
+      document.getElementById('orderRow').innerHTML =
+        `<td>${data.name}</td><td>${data.order}</td><td>${data.store}</td>`;
+    }
+
+    function finishOrder() {
+      const temp = JSON.parse(localStorage.getItem('tempOrder'));
+      if (temp) {
+        let orders = JSON.parse(localStorage.getItem('orders')) || [];
+        orders.push(temp);
+        localStorage.setItem('orders', JSON.stringify(orders));
+        localStorage.removeItem('tempOrder');
+      }
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>

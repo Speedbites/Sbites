@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Orders</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Side Menu -->
+  <div id="sideMenu" class="side-menu">
+    <a href="index.html">Home</a>
+    <a href="orders.html">Orders</a>
+    <a href="summary.html">Summary</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="admin.html">Admin</a>
+  </div>
+
+  <span class="menu-toggle" onclick="toggleMenu()">☰</span>
+
+  <h1>
+    <img src="logo.png" alt="Quick Basket Logo" style="width:150px; height:auto;">
+  </h1>
+
+  <h2>Place Your Order</h2>
+  <form id="orderForm">
+    <label>What is your name?</label><br>
+    <input type="text" id="name"><br><br>
+
+    <label>What is your order?</label><br>
+    <input type="text" id="order"><br><br>
+
+    <label>From which store?</label><br>
+    <input type="text" id="store"><br><br>
+
+    <button type="button" onclick="confirmOrder()">Confirm Order</button>
+  </form>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("sideMenu").classList.toggle("open");
+    }
+
+    function confirmOrder() {
+      const name = document.getElementById('name').value;
+      const order = document.getElementById('order').value;
+      const store = document.getElementById('store').value;
+
+      // Save temporary order for summary page
+      localStorage.setItem('tempOrder', JSON.stringify({name, order, store}));
+
+      window.location.href = 'thankyou.html';
+    }
+  </script>
+</body>
+</html>
